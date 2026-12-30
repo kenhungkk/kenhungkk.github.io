@@ -1,0 +1,23 @@
+---
+title: Full characterization of post-selection unbiased estimator
+description: There are no nontrivial post-selection unbiased estimators for the mean of a normal distribution exist.
+author: Kenneth Hung
+date: 2026-12-30
+categories:
+  - selective inference
+---
+
+With the advent of LLM, I revisited the problem from the last post in more generality. And of course there is an answer to it.
+
+Let me restate the problem in a more general form first. Suppose we have a random variable $X$ drawn from a normal distribution $N(\mu, 1)$, and we are interested in estimating the mean $\mu$. However, we only observe $X$ when it falls into some measurable set $A$ with positive measure. The question is when there is unbiased conditional on the selection event $X \in A$, i.e. $\mathbb{E}[\hat\mu \mid X \in A] = \mu$ for all $\mu$.
+
+Defining $h(x) = \mathbf{1}_A(x) e^{-x^2/2}$ and $k(x) = f(x) h(x)$, we have
+$$
+\mathcal{L} k(\mu) = \int e^{\mu x} k(x) \,dx = \mu \int e^{\mu x} h(x) \,dx = \mu \mathcal{L} h(\mu).
+$$
+We also define $u = \mathbb{1}_{(-\infty, 0]}$ and $H(x) = (k * u)(x) = \int_x^\infty k(y) \,dy$, so it is clearly continuous. Now for $\mu > 0$, we have $\mathcal{L} u (\mu) = 1 / \mu$ and
+$$
+\mathcal{L} H(\mu) = \mathcal{L} (k * u)(\mu) = \mathcal{L} k(\mu) \cdot \mathcal{L} u(\mu) = \mu \mathcal{L} h(\mu) \cdot \frac{1}{\mu} = \mathcal{L} h(\mu).
+$$
+
+Now by the uniqueness of the bilateral Laplace transform, we must have $H(x) = h(x)$ for all $x$ a.e.. But $e^{x^2 / 2} H(x)$ is a continuous function that takes value in $\{0, 1\}$ a.e., so it needs to be identically $0$ or identically $1$ a.e.. In the first case, $h(x) = 0$ a.e., which contradicts the assumption that $A$ has positive measure. In the second case, $h(x) = e^{-x^2 / 2}$ a.e., which implies $A$ is the entire real line. Therefore, the only nontrivial post-selection unbiased estimator exists when $A$ is the entire real line.
