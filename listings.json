@@ -2,6 +2,7 @@
   {
     "listing": "/posts.html",
     "items": [
+      "/posts/selective-unbiased-estimator-full.html",
       "/posts/cluster-lift.html",
       "/posts/selective-unbiased-estimator.html",
       "/posts/parametric-mean.html",

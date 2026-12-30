@@ -9,8 +9,29 @@
 <link>https://khung.me/posts.html</link>
 <atom:link href="https://khung.me/posts.xml" rel="self" type="application/rss+xml"/>
 <description>Kenneth Hung&#39;s website</description>
-<generator>quarto-1.10.18</generator>
-<lastBuildDate>Fri, 14 Mar 2025 07:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.10</generator>
+<lastBuildDate>Wed, 30 Dec 2026 08:00:00 GMT</lastBuildDate>
+<item>
+  <title>Full characterization of post-selection unbiased estimator</title>
+  <dc:creator>Kenneth Hung</dc:creator>
+  <link>https://khung.me/posts/selective-unbiased-estimator-full.html</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>With the advent of LLM, I revisited the problem from the last post in more generality. And of course there is an answer to it.</p>
+<p>Let me restate the problem in a more general form first. Suppose we have a random variable <img src="https://latex.codecogs.com/png.latex?X"> drawn from a normal distribution <img src="https://latex.codecogs.com/png.latex?N(%5Cmu,%201)">, and we are interested in estimating the mean <img src="https://latex.codecogs.com/png.latex?%5Cmu">. However, we only observe <img src="https://latex.codecogs.com/png.latex?X"> when it falls into some measurable set <img src="https://latex.codecogs.com/png.latex?A"> with positive measure. The question is when there is unbiased conditional on the selection event <img src="https://latex.codecogs.com/png.latex?X%20%5Cin%20A">, i.e.&nbsp;<img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BE%7D%5B%5Chat%5Cmu%20%5Cmid%20X%20%5Cin%20A%5D%20=%20%5Cmu"> for all <img src="https://latex.codecogs.com/png.latex?%5Cmu">.</p>
+<p>Defining <img src="https://latex.codecogs.com/png.latex?h(x)%20=%20%5Cmathbf%7B1%7D_A(x)%20e%5E%7B-x%5E2/2%7D"> and <img src="https://latex.codecogs.com/png.latex?k(x)%20=%20f(x)%20h(x)">, we have <img src="https://latex.codecogs.com/png.latex?%0A%5Cmathcal%7BL%7D%20k(%5Cmu)%20=%20%5Cint%20e%5E%7B%5Cmu%20x%7D%20k(x)%20%5C,dx%20=%20%5Cmu%20%5Cint%20e%5E%7B%5Cmu%20x%7D%20h(x)%20%5C,dx%20=%20%5Cmu%20%5Cmathcal%7BL%7D%20h(%5Cmu).%0A"> We also define <img src="https://latex.codecogs.com/png.latex?u%20=%20%5Cmathbb%7B1%7D_%7B(-%5Cinfty,%200%5D%7D"> and <img src="https://latex.codecogs.com/png.latex?H(x)%20=%20(k%20*%20u)(x)%20=%20%5Cint_x%5E%5Cinfty%20k(y)%20%5C,dy">, so it is clearly continuous. Now for <img src="https://latex.codecogs.com/png.latex?%5Cmu%20%3E%200">, we have <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BL%7D%20u%20(%5Cmu)%20=%201%20/%20%5Cmu"> and <img src="https://latex.codecogs.com/png.latex?%0A%5Cmathcal%7BL%7D%20H(%5Cmu)%20=%20%5Cmathcal%7BL%7D%20(k%20*%20u)(%5Cmu)%20=%20%5Cmathcal%7BL%7D%20k(%5Cmu)%20%5Ccdot%20%5Cmathcal%7BL%7D%20u(%5Cmu)%20=%20%5Cmu%20%5Cmathcal%7BL%7D%20h(%5Cmu)%20%5Ccdot%20%5Cfrac%7B1%7D%7B%5Cmu%7D%20=%20%5Cmathcal%7BL%7D%20h(%5Cmu).%0A"></p>
+<p>Now by the uniqueness of the bilateral Laplace transform, we must have <img src="https://latex.codecogs.com/png.latex?H(x)%20=%20h(x)"> for all <img src="https://latex.codecogs.com/png.latex?x"> a.e.. But <img src="https://latex.codecogs.com/png.latex?e%5E%7Bx%5E2%20/%202%7D%20H(x)"> is a continuous function that takes value in <img src="https://latex.codecogs.com/png.latex?%5C%7B0,%201%5C%7D"> a.e., so it needs to be identically <img src="https://latex.codecogs.com/png.latex?0"> or identically <img src="https://latex.codecogs.com/png.latex?1"> a.e.. In the first case, <img src="https://latex.codecogs.com/png.latex?h(x)%20=%200"> a.e., which contradicts the assumption that <img src="https://latex.codecogs.com/png.latex?A"> has positive measure. In the second case, <img src="https://latex.codecogs.com/png.latex?h(x)%20=%20e%5E%7B-x%5E2%20/%202%7D"> a.e., which implies <img src="https://latex.codecogs.com/png.latex?A"> is the entire real line. Therefore, the only nontrivial post-selection unbiased estimator exists when <img src="https://latex.codecogs.com/png.latex?A"> is the entire real line.</p>
+
+
+
+ ]]></description>
+  <category>selective inference</category>
+  <guid>https://khung.me/posts/selective-unbiased-estimator-full.html</guid>
+  <pubDate>Wed, 30 Dec 2026 08:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Unit-average lift or cluster-average lift in cluster-randomized experiments</title>
   <dc:creator>Kenneth Hung</dc:creator>
